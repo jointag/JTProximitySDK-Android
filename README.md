@@ -43,10 +43,10 @@ with minimal effort. The SDK provides:
 - Minimum API level: `21` (Android 5.0)
 - Compile SDK: `36` (Android 16) or higher. Google Play has required apps to target
   Android 16 since 31 August 2026, which needs the same compile SDK.
-- Kotlin [2.1](https://kotlinlang.org/) or higher, if the application compiles any
+- Kotlin [2.0](https://kotlinlang.org/) or higher, if the application compiles any
   Kotlin code
-- React Native: `0.81` or higher. Earlier releases compile against API 35 and ship an
-  older Kotlin, so the build stops before reaching the SDK.
+- React Native: `0.81` or higher works as is. Earlier releases compile against API 35:
+  raise `compileSdkVersion` to `36` in the application's `android/build.gradle`.
 
 ---
 
@@ -88,7 +88,7 @@ Now add the ProximitySDK dependency (use latest SDK version).
 ```groovy
 dependencies {
     // ProximitySDK SDK
-    implementation("com.jointag:proximitysdk:1.21.1")
+    implementation("com.jointag:proximitysdk:1.21.2")
 }
 ```
 
@@ -103,7 +103,7 @@ file:
 ```groovy
 dependencies {
     <...app dependencies...>
-    implementation("com.jointag:proximitysdk:1.21.1")
+    implementation("com.jointag:proximitysdk:1.21.2")
     // Huawei Mobile Services dependencies
     implementation("com.huawei.hms:ads-identifier:3.4.41.302")
     implementation("com.huawei.hms:location:4.0.0.300")
@@ -125,7 +125,7 @@ dependencies in your app/build.gradle file:
 ```groovy
 dependencies {
     // ProximitySDK SDK
-    implementation("com.jointag:proximitysdk:1.21.1") {
+    implementation("com.jointag:proximitysdk:1.21.2") {
         exclude group: "com.google.android.gms"
     }
 }
